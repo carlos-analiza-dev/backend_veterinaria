@@ -44,8 +44,14 @@ export class ServiciosReproductivosController {
 
   @Get()
   @AuthCliente()
-  async findAll(@Query() filters: FilterServiciosDto) {
-    const result = await this.serviciosReproductivosService.findAll(filters);
+  async findAll(
+    @GetCliente() cliente: Cliente,
+    @Query() filters: FilterServiciosDto,
+  ) {
+    const result = await this.serviciosReproductivosService.findAll(
+      cliente,
+      filters,
+    );
     return result;
   }
 

@@ -20,6 +20,7 @@ import { EstadoCeloAnimal } from 'src/interfaces/celos.animal.enum';
 import { UpdateEstadoServicioDto } from './dto/update-estado-servicio.dto';
 import { PartoAnimal } from 'src/parto_animal/entities/parto_animal.entity';
 import { Cliente } from 'src/auth-clientes/entities/auth-cliente.entity';
+import { getPropietarioId } from 'src/utils/get-propietario-id';
 
 @Injectable()
 export class ServiciosReproductivosService {
@@ -246,7 +247,9 @@ export class ServiciosReproductivosService {
     return `${day}/${month}/${year} ${hours}:${minutes}`;
   }
 
-  async findAll(filters: FilterServiciosDto) {
+  async findAll(cliente: Cliente, filters: FilterServiciosDto) {
+    const propietarioId = getPropietarioId(cliente);
+
     const {
       hembra_id,
       finca_id,
@@ -265,6 +268,9 @@ export class ServiciosReproductivosService {
       .leftJoin('servicio.macho', 'macho')
       .leftJoin('servicio.celo_asociado', 'celo')
       .leftJoin('servicio.detalles', 'detalles')
+      .where('hembra.propietarioId = :propietarioId', {
+        propietarioId,
+      })
 
       .select([
         'servicio.id',
@@ -276,12 +282,10 @@ export class ServiciosReproductivosService {
         'servicio.dosis_semen',
         'servicio.proveedor_semen',
         'servicio.tecnico_responsable',
-        'servicio.proveedor_semen',
         'servicio.macho_externo_nombre',
         'servicio.macho_pertenece_finca',
         'servicio.observaciones',
         'servicio.metadata',
-        'servicio.macho_pertenece_finca',
 
         'hembra.id',
         'hembra.identificador',
@@ -298,11 +302,15 @@ export class ServiciosReproductivosService {
       ]);
 
     if (hembra_id) {
-      query.andWhere('hembra.id = :hembra_id', { hembra_id });
+      query.andWhere('hembra.id = :hembra_id', {
+        hembra_id,
+      });
     }
 
     if (finca_id) {
-      query.andWhere('hembra.fincaId = :finca_id', { finca_id });
+      query.andWhere('hembra.fincaId = :finca_id', {
+        finca_id,
+      });
     }
 
     if (tipo_servicio) {
@@ -312,7 +320,9 @@ export class ServiciosReproductivosService {
     }
 
     if (estado) {
-      query.andWhere('servicio.estado = :estado', { estado });
+      query.andWhere('servicio.estado = :estado', {
+        estado,
+      });
     }
 
     if (fecha_desde && fecha_hasta) {
@@ -326,7 +336,9 @@ export class ServiciosReproductivosService {
     }
 
     if (exitoso !== undefined) {
-      query.andWhere('servicio.exitoso = :exitoso', { exitoso });
+      query.andWhere('servicio.exitoso = :exitoso', {
+        exitoso,
+      });
     }
 
     const total = await query.getCount();

@@ -24,6 +24,7 @@ import { FiltrarPartosDto } from './dto/filtrar-partos.dto';
 import { instanceToPlain } from 'class-transformer';
 import { Cliente } from 'src/auth-clientes/entities/auth-cliente.entity';
 import { FincasGanadero } from 'src/fincas_ganadero/entities/fincas_ganadero.entity';
+import { getPropietarioId } from 'src/utils/get-propietario-id';
 
 @Injectable()
 export class PartoAnimalService {
@@ -285,7 +286,9 @@ export class PartoAnimalService {
     return `CRI-${timestamp}-${random}`;
   }
 
-  async findAll(filtros: FiltrarPartosDto) {
+  async findAll(cliente: Cliente, filtros: FiltrarPartosDto) {
+    const propietarioId = getPropietarioId(cliente);
+
     const {
       finca_id,
       hembra_id,
@@ -302,22 +305,33 @@ export class PartoAnimalService {
       .leftJoinAndSelect('parto.hembra', 'hembra')
       .leftJoinAndSelect('hembra.finca', 'finca')
       .leftJoinAndSelect('parto.servicio_asociado', 'servicio')
+      .where('hembra.propietarioId = :propietarioId', {
+        propietarioId,
+      })
       .orderBy('parto.fecha_parto', 'DESC');
 
     if (finca_id) {
-      query.andWhere('finca.id = :finca_id', { finca_id });
+      query.andWhere('finca.id = :finca_id', {
+        finca_id,
+      });
     }
 
     if (hembra_id) {
-      query.andWhere('hembra.id = :hembra_id', { hembra_id });
+      query.andWhere('hembra.id = :hembra_id', {
+        hembra_id,
+      });
     }
 
     if (tipo_parto) {
-      query.andWhere('parto.tipo_parto = :tipo_parto', { tipo_parto });
+      query.andWhere('parto.tipo_parto = :tipo_parto', {
+        tipo_parto,
+      });
     }
 
     if (estado) {
-      query.andWhere('parto.estado = :estado', { estado });
+      query.andWhere('parto.estado = :estado', {
+        estado,
+      });
     }
 
     if (fecha_desde) {
@@ -333,6 +347,7 @@ export class PartoAnimalService {
     }
 
     const skip = (page - 1) * limit;
+
     query.skip(skip).take(limit);
 
     const [data, total] = await query.getManyAndCount();

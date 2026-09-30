@@ -31,8 +31,8 @@ export class PartoAnimalController {
 
   @Get()
   @AuthCliente()
-  findAll(@Query() filtros: FiltrarPartosDto) {
-    return this.partoAnimalService.findAll(filtros);
+  findAll(@GetCliente() cliente: Cliente, @Query() filtros: FiltrarPartosDto) {
+    return this.partoAnimalService.findAll(cliente, filtros);
   }
 
   @Get(':id')
