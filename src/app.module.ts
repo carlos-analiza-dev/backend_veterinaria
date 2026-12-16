@@ -137,6 +137,7 @@ import { AgroClientesModule } from './agro_clientes/agro_clientes.module';
 import { ConsumoAgroInsumosModule } from './consumo_agro_insumos/consumo_agro_insumos.module';
 import { CodigosPaquetesModule } from './codigos_paquetes/codigos_paquetes.module';
 import { PagosPlanesModule } from './pagos_planes/pagos_planes.module';
+import { PotrerosModule } from './potreros/potreros.module';
 
 @Module({
   imports: [
@@ -411,6 +412,8 @@ import { PagosPlanesModule } from './pagos_planes/pagos_planes.module';
     CodigosPaquetesModule,
 
     PagosPlanesModule,
+
+    PotrerosModule,
   ],
   controllers: [],
   providers: [],

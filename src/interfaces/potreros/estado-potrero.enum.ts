@@ -1,0 +1,6 @@
+export enum EstadoPotrero {
+  DISPONIBLE = 'DISPONIBLE',
+  OCUPADO = 'OCUPADO',
+  DESCANSO = 'DESCANSO',
+  MANTENIMIENTO = 'MANTENIMIENTO',
+}

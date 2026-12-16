@@ -6,6 +6,7 @@ import { Cultivo } from 'src/cultivos/entities/cultivo.entity';
 import { DepartamentosPai } from 'src/departamentos_pais/entities/departamentos_pai.entity';
 import { MunicipiosDepartamentosPai } from 'src/municipios_departamentos_pais/entities/municipios_departamentos_pai.entity';
 import { Pai } from 'src/pais/entities/pai.entity';
+import { Potrero } from 'src/potreros/entities/potrero.entity';
 import { ProduccionFinca } from 'src/produccion_finca/entities/produccion_finca.entity';
 import {
   Column,
@@ -15,7 +16,6 @@ import {
   CreateDateColumn,
   OneToMany,
   OneToOne,
-  ManyToMany,
   UpdateDateColumn,
   JoinColumn,
 } from 'typeorm';
@@ -113,4 +113,7 @@ export class FincasGanadero {
 
   @OneToMany(() => Cultivo, (cultivo) => cultivo.finca)
   cultivos: Cultivo[];
+
+  @OneToMany(() => Potrero, (potrero) => potrero.finca)
+  potreros: Potrero[];
 }

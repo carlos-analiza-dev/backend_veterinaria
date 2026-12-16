@@ -2,11 +2,13 @@ import { Transform, Type } from 'class-transformer';
 import {
   IsBoolean,
   IsDateString,
+  IsEnum,
   IsOptional,
   IsPositive,
   IsString,
 } from 'class-validator';
 import { TipoAgroservicio } from 'src/interfaces/paquetes/paquetes.enum';
+import { EstadoPotrero } from 'src/interfaces/potreros/estado-potrero.enum';
 import { EstadoPedido } from 'src/pedidos/entities/pedido.entity';
 
 export class PaginationDto {
@@ -86,6 +88,12 @@ export class PaginationDto {
   @IsOptional()
   @IsString()
   estado?: EstadoPedido;
+
+  @IsOptional()
+  @IsEnum(EstadoPotrero, {
+    message: 'El estado del potrero no es válido.',
+  })
+  estadoPotrero?: EstadoPotrero;
 
   @IsOptional()
   @IsString()
