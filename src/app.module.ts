@@ -138,6 +138,8 @@ import { ConsumoAgroInsumosModule } from './consumo_agro_insumos/consumo_agro_in
 import { CodigosPaquetesModule } from './codigos_paquetes/codigos_paquetes.module';
 import { PagosPlanesModule } from './pagos_planes/pagos_planes.module';
 import { PotrerosModule } from './potreros/potreros.module';
+import { PotrerosAsignacionModule } from './potreros-asignacion/potreros-asignacion.module';
+import { PotrerosRotacionesModule } from './potreros-rotaciones/potreros-rotaciones.module';
 
 @Module({
   imports: [
@@ -414,6 +416,10 @@ import { PotrerosModule } from './potreros/potreros.module';
     PagosPlanesModule,
 
     PotrerosModule,
+
+    PotrerosAsignacionModule,
+
+    PotrerosRotacionesModule,
   ],
   controllers: [],
   providers: [],

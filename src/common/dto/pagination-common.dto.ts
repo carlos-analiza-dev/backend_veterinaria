@@ -145,6 +145,10 @@ export class PaginationDto {
 
   @IsOptional()
   @IsString()
+  potreroId?: string;
+
+  @IsOptional()
+  @IsString()
   fincaNombre?: string;
 
   @IsOptional()

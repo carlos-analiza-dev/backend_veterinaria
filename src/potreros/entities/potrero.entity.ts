@@ -1,5 +1,7 @@
 import { FincasGanadero } from 'src/fincas_ganadero/entities/fincas_ganadero.entity';
 import { EstadoPotrero } from 'src/interfaces/potreros/estado-potrero.enum';
+import { PotrerosAsignacion } from 'src/potreros-asignacion/entities/potreros-asignacion.entity';
+import { PotrerosRotacione } from 'src/potreros-rotaciones/entities/potreros-rotacione.entity';
 
 import {
   Entity,
@@ -75,6 +77,12 @@ export class Potrero {
 
   @Column({ type: 'boolean', default: true })
   activo: boolean;
+
+  @OneToMany(() => PotrerosAsignacion, (asignacion) => asignacion.potrero)
+  asignaciones: PotrerosAsignacion[];
+
+  @OneToMany(() => PotrerosRotacione, (rotacion) => rotacion.potrero)
+  rotaciones: PotrerosRotacione[];
 
   @CreateDateColumn()
   createdAt: Date;

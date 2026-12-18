@@ -1,0 +1,6 @@
+export enum EstadoRotacion {
+  PROGRAMADA = 'PROGRAMADA',
+  EN_CURSO = 'EN_CURSO',
+  COMPLETADA = 'COMPLETADA',
+  CANCELADA = 'CANCELADA',
+}
