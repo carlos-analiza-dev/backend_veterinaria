@@ -1,0 +1,153 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotaciones próximas - El Sembrador</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f6f9; font-family:Arial, Helvetica, sans-serif; color:#334155;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" style="padding:30px 10px;">
+    <tr>
+      <td align="center">
+
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:650px; background:#ffffff; border-radius:12px; overflow:hidden;">
+
+         
+          <tr>
+            <td style="background:#0B2545; padding:30px; text-align:center;">
+              <h1 style="margin:0; color:#ffffff; font-size:25px;">
+                🌱 El Sembrador
+              </h1>
+              <p style="margin:10px 0 0; color:#cbd5e1; font-size:14px;">
+                Gestión inteligente de tu finca
+              </p>
+            </td>
+          </tr>
+
+      
+          <tr>
+            <td style="padding:30px;">
+
+              <h2 style="margin:0 0 15px; color:#0B2545; font-size:22px;">
+                ¡Hola, {{nombre_cliente}}!
+              </h2>
+
+              <p style="font-size:15px; line-height:1.7; color:#475569;">
+                Te recordamos que tienes
+                <strong>{{total_rotaciones}} rotación(es) de potreros próxima(s)</strong>.
+                Es un buen momento para preparar el movimiento de tus animales
+                y organizar el manejo de tus pasturas.
+              </p>
+
+            
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0; background:#ecfdf5; border-radius:8px;">
+                <tr>
+                  <td style="padding:18px; text-align:center;">
+                    <p style="margin:0; color:#047857; font-size:13px;">
+                      ROTACIONES PROGRAMADAS
+                    </p>
+                    <h2 style="margin:8px 0 0; color:#065f46; font-size:30px;">
+                      {{total_rotaciones}}
+                    </h2>
+                  </td>
+                </tr>
+              </table>
+
+              <h3 style="color:#0B2545; font-size:17px; margin:25px 0 15px;">
+                📅 Próximas rotaciones
+              </h3>
+
+              {{#each rotaciones}}
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:15px; border:1px solid #e2e8f0; border-radius:8px;">
+                <tr>
+                  <td style="padding:18px;">
+
+                    <h3 style="margin:0 0 12px; color:#0B2545; font-size:17px;">
+                      🌿 {{nombre_potrero}}
+                    </h3>
+
+                    <p style="margin:5px 0; font-size:13px; color:#64748b;">
+                      <strong>Finca:</strong> {{nombre_finca}}
+                    </p>
+
+                    <p style="margin:5px 0; font-size:13px; color:#64748b;">
+                      <strong>Fecha de inicio:</strong> {{fecha_inicio}}
+                    </p>
+
+                    <p style="margin:5px 0; font-size:13px; color:#64748b;">
+                      <strong>Fecha de finalización:</strong> {{fecha_fin}}
+                    </p>
+
+                    <p style="margin:5px 0; font-size:13px; color:#64748b;">
+                      <strong>Cantidad de animales:</strong> {{cantidad_animales}}
+                    </p>
+
+                    <p style="margin:5px 0; font-size:13px; color:#64748b;">
+                      <strong>Días de descanso:</strong>
+                      {{#if dias_descanso}}
+                        {{dias_descanso}} días
+                      {{else}}
+                        No especificados
+                      {{/if}}
+                    </p>
+
+                    {{#if observaciones}}
+                    <p style="margin:12px 0 0; padding:10px; background:#f8fafc; border-radius:5px; font-size:13px; color:#475569;">
+                      <strong>Observaciones:</strong> {{observaciones}}
+                    </p>
+                    {{/if}}
+
+                    <span style="display:inline-block; margin-top:12px; padding:6px 12px; background:#dcfce7; color:#166534; border-radius:20px; font-size:11px; font-weight:bold;">
+                      PROGRAMADA
+                    </span>
+
+                  </td>
+                </tr>
+              </table>
+              {{/each}}
+
+              <p style="font-size:14px; line-height:1.7; color:#475569; margin-top:25px;">
+                Recuerda verificar la disponibilidad del pasto, las condiciones
+                del potrero y el acceso al agua antes de realizar cada movimiento.
+              </p>
+
+           
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:25px;">
+                <tr>
+                  <td align="center">
+                    <a href="{{app_url}}/potreros"
+                       style="display:inline-block; padding:14px 28px; background:#0D9488; color:#ffffff; text-decoration:none; border-radius:7px; font-size:14px; font-weight:bold;">
+                      Ver gestión de potreros
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+        
+          <tr>
+            <td style="background:#f8fafc; padding:22px; text-align:center; border-top:1px solid #e2e8f0;">
+              <p style="margin:0; color:#64748b; font-size:12px;">
+                Este es un correo automático de El Sembrador.
+              </p>
+              <p style="margin:8px 0 0; color:#94a3b8; font-size:11px;">
+                © {{year}} El Sembrador. Todos los derechos reservados.
+              </p>
+              <p style="margin:8px 0 0; color:#94a3b8; font-size:11px;">
+                <a href="{{app_url}}" style="color:#0D9488; text-decoration:none;">Visitar El Sembrador</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

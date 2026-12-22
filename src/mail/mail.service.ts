@@ -1216,4 +1216,55 @@ export class MailService {
       throw new Error(`Fallo al enviar alertas de publicaciones`);
     }
   }
+
+  //ROTACIONES ALERTAS
+  async sendRotacionesProximas(
+    email: string,
+    nombre_cliente: string,
+    rotaciones: any[],
+  ) {
+    if (!email) {
+      throw new Error('El destinatario del correo no está definido');
+    }
+
+    try {
+      const resultado = await this.mailerService.sendMail({
+        to: email,
+        subject: `📅 ${rotaciones.length} rotación(es) próxima(s) - El Sembrador`,
+        template: './rotaciones-proximas',
+        context: {
+          nombre_cliente,
+          total_rotaciones: rotaciones.length,
+          rotaciones,
+          app_url: process.env.FRONTEND_URL_CLIENT || 'https://elsembrador.app',
+          year: new Date().getFullYear(),
+        },
+      });
+
+      return resultado;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async sendRotacionesVencidas(
+    email: string,
+    nombre_cliente: string,
+    rotaciones: any[],
+  ) {
+    if (!email) return;
+
+    await this.mailerService.sendMail({
+      to: email,
+      subject: `⚠️ ${rotaciones.length} rotación(es) de potreros pendiente(s) - El Sembrador`,
+      template: './rotaciones-vencidas',
+      context: {
+        nombre_cliente,
+        total_rotaciones: rotaciones.length,
+        rotaciones,
+        app_url: process.env.FRONTEND_URL_CLIENT || 'https://elsembrador.app',
+        year: new Date().getFullYear(),
+      },
+    });
+  }
 }
