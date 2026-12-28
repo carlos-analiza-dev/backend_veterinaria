@@ -140,6 +140,7 @@ import { PagosPlanesModule } from './pagos_planes/pagos_planes.module';
 import { PotrerosModule } from './potreros/potreros.module';
 import { PotrerosAsignacionModule } from './potreros-asignacion/potreros-asignacion.module';
 import { PotrerosRotacionesModule } from './potreros-rotaciones/potreros-rotaciones.module';
+import { DesteteAnimalModule } from './destete-animal/destete-animal.module';
 
 @Module({
   imports: [
@@ -420,6 +421,8 @@ import { PotrerosRotacionesModule } from './potreros-rotaciones/potreros-rotacio
     PotrerosAsignacionModule,
 
     PotrerosRotacionesModule,
+
+    DesteteAnimalModule,
   ],
   controllers: [],
   providers: [],

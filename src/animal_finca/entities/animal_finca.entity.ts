@@ -26,6 +26,7 @@ import {
 } from 'typeorm';
 import { EtapaPez } from '../dto/create-peces.dto';
 import { EtapaAvicola } from 'src/interfaces/avicola/avicola.enums';
+import { DesteteAnimal } from 'src/destete-animal/entities/destete-animal.entity';
 
 @Entity('animal_finca')
 export class AnimalFinca {
@@ -639,6 +640,9 @@ export class AnimalFinca {
 
   @OneToMany(() => PartoAnimal, (parto) => parto.hembra)
   partos: PartoAnimal[];
+
+  @OneToMany(() => DesteteAnimal, (destete) => destete.animal)
+  destetes: DesteteAnimal[];
 
   get currentProfileImage(): ImagesAminale | null {
     if (!this.profileImages || this.profileImages.length === 0) return null;

@@ -7,6 +7,7 @@ import {
   IsPositive,
   IsString,
 } from 'class-validator';
+import { EstadoDestete } from 'src/interfaces/destete/destetes.enums';
 import { TipoAgroservicio } from 'src/interfaces/paquetes/paquetes.enum';
 import { EstadoPotrero } from 'src/interfaces/potreros/estado-potrero.enum';
 import { EstadoPedido } from 'src/pedidos/entities/pedido.entity';
@@ -94,6 +95,12 @@ export class PaginationDto {
     message: 'El estado del potrero no es válido.',
   })
   estadoPotrero?: EstadoPotrero;
+
+  @IsOptional()
+  @IsEnum(EstadoDestete, {
+    message: 'El estado del destete no es válido.',
+  })
+  estadoDestete?: EstadoDestete;
 
   @IsOptional()
   @IsString()
