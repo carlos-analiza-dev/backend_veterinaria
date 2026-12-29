@@ -48,6 +48,7 @@ export class DesteteAnimalService {
     fechaDestete?: string,
   ) {
     const nacimiento = this.obtenerFecha(fechaNacimiento);
+    const hoy = this.obtenerFecha(new Date());
 
     if (fechaProgramada < nacimiento) {
       throw new BadRequestException(
@@ -55,10 +56,24 @@ export class DesteteAnimalService {
       );
     }
 
-    if (fechaDestete && fechaDestete < nacimiento) {
+    if (fechaProgramada < hoy) {
       throw new BadRequestException(
-        'La fecha del destete no puede ser anterior al nacimiento del animal.',
+        'La fecha programada del destete no puede ser anterior a la fecha actual.',
       );
+    }
+
+    if (fechaDestete) {
+      if (fechaDestete < nacimiento) {
+        throw new BadRequestException(
+          'La fecha del destete no puede ser anterior al nacimiento del animal.',
+        );
+      }
+
+      if (fechaDestete < hoy) {
+        throw new BadRequestException(
+          'La fecha del destete no puede ser anterior a la fecha actual.',
+        );
+      }
     }
   }
 
