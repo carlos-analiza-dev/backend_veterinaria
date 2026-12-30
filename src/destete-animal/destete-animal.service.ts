@@ -238,6 +238,190 @@ export class DesteteAnimalService {
     };
   }
 
+  async analisis(cliente: Cliente, dto: PaginationDto) {
+    const query = this.desteteRepo
+      .createQueryBuilder('destete')
+      .leftJoin('destete.animal', 'animal')
+      .where('destete.propietarioId = :propietarioId', {
+        propietarioId: cliente.id,
+      });
+
+    if (dto.fincaId) {
+      query.andWhere('animal.fincaId = :fincaId', {
+        fincaId: dto.fincaId,
+      });
+    }
+
+    if (dto.fechaInicio) {
+      query.andWhere(
+        'COALESCE(destete.fecha_destete, destete.fecha_destete_programada) >= :fechaInicio',
+        { fechaInicio: dto.fechaInicio },
+      );
+    }
+
+    if (dto.fechaFin) {
+      query.andWhere(
+        'COALESCE(destete.fecha_destete, destete.fecha_destete_programada) <= :fechaFin',
+        { fechaFin: dto.fechaFin },
+      );
+    }
+
+    const resumen = await query
+      .clone()
+      .select('COUNT(destete.id)', 'total')
+      .addSelect(
+        `COUNT(destete.id) FILTER (WHERE destete.estado = :programado)`,
+        'programados',
+      )
+      .addSelect(
+        `COUNT(destete.id) FILTER (WHERE destete.estado = :realizado)`,
+        'realizados',
+      )
+      .addSelect(
+        `COUNT(destete.id) FILTER (WHERE destete.estado = :cancelado)`,
+        'cancelados',
+      )
+      .addSelect(
+        `COUNT(destete.id) FILTER (
+        WHERE destete.estado = :programado
+        AND destete.fecha_destete_programada < CURRENT_DATE
+      )`,
+        'vencidos',
+      )
+      .addSelect(
+        `ROUND(
+        AVG(destete.peso_destete) FILTER (
+          WHERE destete.estado = :realizado
+          AND destete.peso_destete IS NOT NULL
+        ),
+        2
+      )`,
+        'pesoPromedio',
+      )
+      .setParameters({
+        programado: EstadoDestete.PROGRAMADO,
+        realizado: EstadoDestete.REALIZADO,
+        cancelado: EstadoDestete.CANCELADO,
+      })
+      .getRawOne();
+
+    const total = Number(resumen.total) || 0;
+    const realizados = Number(resumen.realizados) || 0;
+
+    const porTipo = await query
+      .clone()
+      .select('destete.tipo_destete', 'tipo')
+      .addSelect('COUNT(destete.id)', 'cantidad')
+      .groupBy('destete.tipo_destete')
+      .orderBy('cantidad', 'DESC')
+      .getRawMany();
+
+    const porEstado = await query
+      .clone()
+      .select('destete.estado', 'estado')
+      .addSelect('COUNT(destete.id)', 'cantidad')
+      .groupBy('destete.estado')
+      .orderBy('cantidad', 'DESC')
+      .getRawMany();
+
+    const tendenciaMensual = await query
+      .clone()
+      .select(
+        `TO_CHAR(
+        DATE_TRUNC(
+          'month',
+          COALESCE(destete.fecha_destete, destete.fecha_destete_programada)
+        ),
+        'YYYY-MM'
+      )`,
+        'mes',
+      )
+      .addSelect('COUNT(destete.id)', 'total')
+      .addSelect(
+        `COUNT(destete.id) FILTER (
+        WHERE destete.estado = :realizado
+      )`,
+        'realizados',
+      )
+      .addSelect(
+        `COUNT(destete.id) FILTER (
+        WHERE destete.estado = :programado
+      )`,
+        'programados',
+      )
+      .setParameter('realizado', EstadoDestete.REALIZADO)
+      .setParameter('programado', EstadoDestete.PROGRAMADO)
+      .groupBy(
+        `DATE_TRUNC(
+        'month',
+        COALESCE(destete.fecha_destete, destete.fecha_destete_programada)
+      )`,
+      )
+      .orderBy(
+        `DATE_TRUNC(
+        'month',
+        COALESCE(destete.fecha_destete, destete.fecha_destete_programada)
+      )`,
+        'ASC',
+      )
+      .getRawMany();
+
+    return {
+      resumen: {
+        total,
+        programados: Number(resumen.programados) || 0,
+        realizados,
+        cancelados: Number(resumen.cancelados) || 0,
+        vencidos: Number(resumen.vencidos) || 0,
+        pesoPromedio: Number(resumen.pesoPromedio) || 0,
+        porcentajeCumplimiento:
+          total > 0 ? Number(((realizados / total) * 100).toFixed(2)) : 0,
+      },
+      distribucion: {
+        porTipo: porTipo.map((item) => ({
+          tipo: item.tipo,
+          cantidad: Number(item.cantidad),
+        })),
+        porEstado: porEstado.map((item) => ({
+          estado: item.estado,
+          cantidad: Number(item.cantidad),
+        })),
+      },
+      tendenciaMensual: tendenciaMensual.map((item) => ({
+        mes: item.mes,
+        total: Number(item.total),
+        realizados: Number(item.realizados),
+        programados: Number(item.programados),
+      })),
+    };
+  }
+
+  async obtenerPesoPromedioPorEspecie(cliente: Cliente) {
+    const resultados = await this.desteteRepo
+      .createQueryBuilder('destete')
+      .innerJoin('destete.animal', 'animal')
+      .innerJoin('animal.especie', 'especie')
+      .select('especie.nombre', 'especie')
+      .addSelect('COUNT(destete.id)', 'totalDestetes')
+      .addSelect('AVG(destete.peso_destete)', 'pesoPromedio')
+      .where('destete.propietarioId = :propietarioId', {
+        propietarioId: cliente.id,
+      })
+      .andWhere('destete.estado = :estado', {
+        estado: EstadoDestete.REALIZADO,
+      })
+      .andWhere('destete.peso_destete IS NOT NULL')
+      .groupBy('especie.nombre')
+      .orderBy('"pesoPromedio"', 'DESC')
+      .getRawMany();
+
+    return resultados.map((item) => ({
+      especie: item.especie,
+      totalDestetes: Number(item.totalDestetes),
+      pesoPromedio: Number(Number(item.pesoPromedio).toFixed(2)),
+    }));
+  }
+
   async findOne(id: string, cliente: Cliente) {
     const propietarioId = getPropietarioId(cliente);
 

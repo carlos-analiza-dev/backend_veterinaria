@@ -32,6 +32,18 @@ export class DesteteAnimalController {
     return this.desteteService.findAll(cliente, dto);
   }
 
+  @Get('analisis')
+  @AuthCliente()
+  analisis(@GetCliente() cliente: Cliente, @Query() dto: PaginationDto) {
+    return this.desteteService.analisis(cliente, dto);
+  }
+
+  @Get('analisis-peso-promedio')
+  @AuthCliente()
+  analisisPesoProm(@GetCliente() cliente: Cliente) {
+    return this.desteteService.obtenerPesoPromedioPorEspecie(cliente);
+  }
+
   @Get(':id')
   @AuthCliente()
   findOne(
